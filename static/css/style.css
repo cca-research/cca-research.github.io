@@ -145,6 +145,12 @@ body {
   border-color: var(--accent);
 }
 
+.search-hint {
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin: 0.4rem 0 0;
+}
+
 .meta-row {
   display: flex;
   justify-content: space-between;
@@ -566,6 +572,10 @@ mark {
 
 /* --- Mobile: collapse table into stacked cards --- */
 @media (max-width: 640px) {
+  .search-hint {
+    display: none;
+  }
+
   .paper-table thead {
     display: none;
   }
