@@ -37,7 +37,7 @@ And open a pull request with your new file.
 | `institutions` | yes      | list of strings | at least one                          |
 | `year`         | yes      | number          | year published        |
 | `venue`        | yes      | string          | e.g. conference/workshop short name   |
-| `paper`        | yes      | string (URL)   | link to the paper                |
+| `paper`        | yes      | string (URL)   | link to the paper, if possible find direct PDF                |
 
 
 Optional Fields:
