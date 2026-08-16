@@ -3,6 +3,10 @@
 # validate.py --data-dir data/papers [--strict]
 # 
 
+# XXX: This script was generated with the help on an LLM
+# Its purpose is to validate the YAML files to catch typos or redundant entries.
+# Run `make validate` to validate papers before filing a pull request
+
 import argparse
 import difflib
 import glob
@@ -11,7 +15,16 @@ from urllib.parse import urlparse
 
 import yaml
 
-REQUIRED = {"title": str, "authors": list, "institutions": list, "year": int, "venue": str, "paper": str}
+# add fields which look similar but are correctly distinct
+IGNORE = {
+    ("Chenxu Wang", "Chenyu Wang"),
+    ("Chinese Academy of Sciences", "University of Chinese Academy of Sciences"),
+}
+
+
+REQUIRED = {"title": str, "authors": list, "institutions": list,
+            "year": int, "venue": str, "paper": str}
+
 OPTIONAL = {"month": int, "code": str, "slides": str, "web": str}
 URL_FIELDS = {"paper", "code", "slides", "web"}
 SIMILARITY_THRESHOLD = 0.9
@@ -100,6 +113,11 @@ def check_consistency(papers, field, label):
     names = sorted(used_in)
     for i, a in enumerate(names):
         for b in names[i + 1:]:
+            
+            if (a, b) in IGNORE or (b, a) in IGNORE:
+                print(f"Skipping check for {a} and {b}. They are in IGNORE list.")
+                continue
+
             na, nb = normalize(a), normalize(b)
             if len(na) < 5 or len(nb) < 5:
                 continue
