@@ -25,7 +25,7 @@ IGNORE = {
 REQUIRED = {"title": str, "authors": list, "institutions": list,
             "year": int, "venue": str, "paper": str}
 
-OPTIONAL = {"month": int, "code": str, "slides": str, "web": str}
+OPTIONAL = {"month": int, "day": int, "code": str, "slides": str, "web": str}
 URL_FIELDS = {"paper", "code", "slides", "web"}
 SIMILARITY_THRESHOLD = 0.9
 

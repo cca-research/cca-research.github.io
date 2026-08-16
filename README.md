@@ -44,6 +44,7 @@ Optional Fields:
 | Field          | Required | Type            | Notes                                |
 | -------------- | -------- | --------------- | ------------------------------------- |
 | `month`        | no       | number          | month, useful to sort papers    |
+| `day`          | no       | number          | day, useful to sort papers       |
 | `code`         | no       | string (URL)    | link to code             |
 | `slides`       | no       | string (URL)    | link to slides                  |
 | `web`          | no       | string (URL)    | link to a website                    |

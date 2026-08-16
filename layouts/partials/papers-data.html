@@ -2,7 +2,8 @@
 {{ $papers := slice }}
 {{ range $id, $paper := $rawPapers }}
   {{ $month := $paper.month | default 0 }}
-  {{ $sortKey := add (mul $paper.year 100) $month }}
+  {{ $day := $paper.day | default 0 }}
+  {{ $sortKey := add (add (mul $paper.year 10000) (mul $month 100)) $day }}
   {{ $papers = $papers | append (merge $paper (dict "id" $id "sortKey" $sortKey)) }}
 {{ end }}
 {{ $papers = sort $papers "title" "asc" }}
